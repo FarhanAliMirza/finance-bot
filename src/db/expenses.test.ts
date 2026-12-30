@@ -35,10 +35,10 @@ describe("getExpensesByDescription", () => {
           gte: start,
           lt: end,
         },
-        description: {
-          contains: "Joe's (coffee)",
-          mode: "insensitive",
-        },
+        OR: [
+          { title: { contains: "Joe's (coffee)", mode: "insensitive" } },
+          { description: { contains: "Joe's (coffee)", mode: "insensitive" } },
+        ],
       },
       orderBy: { createdAt: "desc" },
     });

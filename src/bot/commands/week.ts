@@ -41,7 +41,7 @@ export async function weekCommand(msg: Message, bot: TelegramBot) {
   const count = expenses.length;
   const dates = `${startOfWeek(timeZone)} - ${today(timeZone)}`;
   const methodBlock = formatPaymentMethodBreakdown(expenses);
-  const summary = `🗓️ Week (${dates})\n\nCategory Breakdown:\n${categoryBreakdown}\n\n📊 Total spent: ₹${total}\n🔢 Transactions: ${count}\n💸 Largest spend: ₹${largest.amount} (${largest.category}) - ${largest.description}${methodBlock ? `\n\n${methodBlock}` : ""}`;
+  const summary = `🗓️ Week (${dates})\n\nCategory Breakdown:\n${categoryBreakdown}\n\n📊 Total spent: ₹${total}\n🔢 Transactions: ${count}\n💸 Largest spend: ₹${largest.amount} (${largest.category}) - ${largest.title || largest.description}${methodBlock ? `\n\n${methodBlock}` : ""}`;
 
   await bot.sendMessage(msg.chat.id, summary, {
     reply_markup: exportDownloadKeyboard({ kind: "week" }, userId, msg.chat.id),

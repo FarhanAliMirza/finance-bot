@@ -36,7 +36,7 @@ Just send a normal sentence. Examples:
 • "Spent 150 on coffee"
 • "Paid 500 for taxi yesterday"
 
-I'll pick out the amount, category, and description.
+I'll pick out the amount, category, short title, and description.
 
 Next: you can set a monthly budget, or skip and do it later.`;
 

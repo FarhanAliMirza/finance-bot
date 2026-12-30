@@ -30,7 +30,8 @@ const expenses: ExportableExpense[] = [
     amount: 500,
     category: "Travel",
     paymentMethod: "Card",
-    description: 'Taxi, "airport"',
+    title: "Airport taxi",
+    description: 'Taxi, "airport"\nIncluded luggage fee',
   },
   {
     createdAt: new Date("2026-08-26T20:00:00.000Z"),
@@ -61,10 +62,10 @@ describe("toExportRows / toCsv", () => {
     const csv = toCsv(rows);
     expect(csv).toBe(
       [
-        "Date,Amount,Category,Description,Payment method",
-        "2026-08-27 01:30,150,Food,Coffee,UPI",
-        '2026-08-27 13:30,500,Travel,"Taxi, ""airport""",Card',
-        "2026-08-27 15:30,80.5,Food,Snacks,Unspecified",
+        "Date,Amount,Category,Description,Payment method,Title",
+        "2026-08-27 01:30,150,Food,Coffee,UPI,",
+        '2026-08-27 13:30,500,Travel,"Taxi, ""airport""\nIncluded luggage fee",Card,Airport taxi',
+        "2026-08-27 15:30,80.5,Food,Snacks,Unspecified,",
       ].join("\n"),
     );
   });

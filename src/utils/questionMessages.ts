@@ -1,3 +1,4 @@
+import { previewExpenseDescription } from "./expenseText";
 import type { ExpenseCategory, QuestionPeriod } from "../types/intent";
 import type { BudgetPace } from "./budgetPace";
 import { DEFAULT_TIMEZONE, formatHumanDate } from "./dates";
@@ -104,6 +105,7 @@ export function formatLastExpensesNlReply(
   items: Array<{
     amount: number;
     category: string;
+    title?: string;
     description?: string | null;
     date: string;
     paymentMethod?: string | null;
@@ -115,14 +117,14 @@ export function formatLastExpensesNlReply(
 
   if (items.length === 1) {
     const e = items[0];
-    const desc = e.description?.trim();
+    const desc = e.title || e.description?.trim();
     const date = formatHumanDate(e.date, timeZone, now);
     const extra = desc ? ` — ${desc}, ${date}` : `, ${date}`;
     return `Your last expense was ${formatRupees(e.amount)} on ${formatCategoryWithMethod(e.category, e.paymentMethod)}${extra}.`;
   }
 
   const parts = items.map((e) => {
-    const desc = e.description?.trim();
+    const desc = e.title || e.description?.trim();
     return `${formatRupees(e.amount)} on ${formatCategoryWithMethod(e.category, e.paymentMethod)}${desc ? ` (${desc})` : ""}`;
   });
   const last = parts.pop()!;
@@ -135,6 +137,7 @@ export function formatEditLastConfirmation(
   expense: {
     amount: number;
     category: ExpenseCategory | string;
+    title?: string;
     description?: string | null;
     date: string;
     paymentMethod?: string | null;
@@ -142,7 +145,11 @@ export function formatEditLastConfirmation(
   timeZone: string = DEFAULT_TIMEZONE,
   now: Date = new Date(),
 ): string {
-  const desc = expense.description?.trim();
+  const description = expense.description?.trim();
+  const title = expense.title?.trim();
+  const desc = [title, description && description !== title ? previewExpenseDescription(description) : undefined]
+    .filter(Boolean)
+    .join("\n");
   const date = formatHumanDate(expense.date, timeZone, now);
   const extra = desc ? ` — ${desc}, ${date}` : `, ${date}`;
   return `Updated your last expense to ${formatRupees(expense.amount)} (${formatCategoryWithMethod(expense.category, expense.paymentMethod)})${extra}.`;

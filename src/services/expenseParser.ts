@@ -1,3 +1,4 @@
+import { expenseTitle } from "../utils/expenseText";
 import { model } from "../ai/gemini";
 import { expensePrompt } from "../ai/prompts";
 import { today as todayInTimeZone } from "../utils/dates";
@@ -37,8 +38,8 @@ export async function parseExpense(text: string, timeZone: string) {
     } else {
       delete record.paymentMethod;
     }
-    return expenseSchema.parse(record);
   }
 
-  return expenseSchema.parse(parsed);
+  const expense = expenseSchema.parse(record ?? parsed);
+  return { ...expense, title: expenseTitle(expense.title, expense.description) };
 }

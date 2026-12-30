@@ -106,9 +106,25 @@ describe("parseClassifiedIntent", () => {
       expense: {
         amount: 150,
         category: "Food",
+        title: "coffee",
         description: "coffee",
         date: TODAY,
       },
+    });
+  });
+
+  it("keeps a short single-line title and a separate multiline description", () => {
+    const description = "Taxi to the airport.\n" + "Included a luggage fee. ".repeat(20).trim();
+    const result = parse(JSON.stringify({
+      intent: "log",
+      amount: 500,
+      title: "  Airport\n taxi  ",
+      description,
+    }), "log");
+
+    expect(result).toMatchObject({
+      intent: "log",
+      expense: { title: "Airport taxi", description },
     });
   });
 
@@ -233,6 +249,7 @@ describe("parseClassifiedIntent", () => {
       expense: {
         amount: 250,
         category: "Entertainment",
+        title: "Movie ticket",
         description: "Movie ticket",
         date: TODAY,
       },
@@ -275,6 +292,7 @@ describe("parseClassifiedIntent", () => {
       expense: {
         amount: 150,
         category: "Food",
+        title: "coffee",
         description: "coffee",
         date: TODAY,
         paymentMethod: "UPI",
@@ -297,6 +315,7 @@ describe("parseClassifiedIntent", () => {
       expense: {
         amount: 150,
         category: "Food",
+        title: "coffee",
         description: "coffee",
         date: TODAY,
       },

@@ -32,6 +32,7 @@ export interface QuestionSlots {
 export interface EditLastFields {
   amount?: number;
   category?: ExpenseCategory;
+  title?: string;
   description?: string;
   date?: string;
   paymentMethod?: PaymentMethod;

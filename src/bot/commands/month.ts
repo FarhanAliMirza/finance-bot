@@ -44,7 +44,7 @@ export async function monthCommand(msg: Message, bot: TelegramBot) {
   const count = expenses.length;
   const dates = `${startOfMonth(timeZone)} - ${today(timeZone)}`;
   const methodBlock = formatPaymentMethodBreakdown(expenses);
-  const summary = `🗓️ Month (${dates})\n\nCategory Breakdown:\n${categoryBreakdown}\n\n📊 Total spent: ₹${total}\n🔢 Transactions: ${count}\n💸 Largest spend: ₹${largest.amount} (${largest.category}) - ${largest.description}\n📈 Daily average: ₹${dailyAvg}${methodBlock ? `\n\n${methodBlock}` : ""}`;
+  const summary = `🗓️ Month (${dates})\n\nCategory Breakdown:\n${categoryBreakdown}\n\n📊 Total spent: ₹${total}\n🔢 Transactions: ${count}\n💸 Largest spend: ₹${largest.amount} (${largest.category}) - ${largest.title || largest.description}\n📈 Daily average: ₹${dailyAvg}${methodBlock ? `\n\n${methodBlock}` : ""}`;
 
   await bot.sendMessage(msg.chat.id, summary, {
     reply_markup: exportDownloadKeyboard({ kind: "month" }, userId, msg.chat.id),

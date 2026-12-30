@@ -1,3 +1,4 @@
+import { previewExpenseDescription } from "./expenseText";
 import { DEFAULT_TIMEZONE, formatHumanDate } from "./dates";
 import { formatRupees } from "./money";
 import { formatCategoryWithMethod } from "./paymentMethods";
@@ -6,6 +7,7 @@ import type { BudgetPace } from "./budgetPace";
 export interface ExpenseLogInput {
   amount: number;
   category: string;
+  title?: string;
   description?: string | null;
   date: string;
   paymentMethod?: string | null;
@@ -38,9 +40,11 @@ function expenseBodyLines(
   timeZone: string,
 ): string[] {
   const lines: string[] = [];
+  const title = expense.title?.trim();
   const description = expense.description?.trim();
-  if (description) {
-    lines.push(description);
+  if (title) lines.push(title);
+  if (description && description !== title) {
+    lines.push(previewExpenseDescription(description));
   }
   lines.push(formatHumanDate(expense.date, timeZone));
   return lines;

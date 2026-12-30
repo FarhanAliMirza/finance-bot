@@ -1,3 +1,4 @@
+import { expenseTitle, normalizeExpenseTitle } from "../utils/expenseText";
 import { model } from "../ai/gemini";
 import { intentPrompt } from "../ai/prompts";
 import { EXPENSE_CATEGORIES, type ParsedExpense } from "../types/expense";
@@ -261,6 +262,7 @@ function buildExpense(
   return {
     amount,
     category: coerceCategory(readField(data, "category")) ?? "Other",
+    title: expenseTitle(readField(data, "title"), description),
     description,
     date: asIsoDate(readField(data, "date")) ?? today,
     ...(paymentMethod ? { paymentMethod } : {}),
@@ -276,6 +278,8 @@ function buildEditFields(
   if (amount != null) fields.amount = amount;
   const category = coerceCategory(readField(data, "category"));
   if (category) fields.category = category;
+  const title = normalizeExpenseTitle(readField(data, "title"));
+  if (title) fields.title = title;
   const description = readField(data, "description");
   if (typeof description === "string" && description.trim()) {
     fields.description = description.trim();

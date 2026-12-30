@@ -208,6 +208,7 @@ async function answerLast(
       expenses.map((e) => ({
         amount: e.amount,
         category: e.category,
+        title: e.title,
         description: e.description,
         date: formatIsoDate(calendarDateInTimeZone(e.createdAt, timeZone)),
         paymentMethod: e.paymentMethod,

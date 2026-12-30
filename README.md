@@ -488,7 +488,8 @@ Stores individual expense transactions:
 | `userId`      | String   | Telegram user ID                                                  |
 | `amount`      | Float    | Expense amount                                                    |
 | `category`    | String   | Category (Food, Travel, Utilities, Shopping, Medical, Subscription, Entertainment, Gift, Investment, Other) |
-| `description` | String   | What was purchased                                                |
+| `title`       | String   | Short purchase name, up to 60 characters                          |
+| `description` | String   | Full purchase details and notes                                   |
 | `paymentMethod` | Cash / Card / UPI? | How it was paid (nullable for older rows; labeled `Unspecified` in reports) |
 | `createdAt`   | DateTime | When the expense was recorded (real insert time, or local noon for a backdated day) |
 
@@ -539,7 +540,7 @@ Tracks first-run walkthrough progress:
 2. **Free text** (after onboarding): Gemini classifies `log` | `question` | `edit_last` and extracts slots. Keyword hints bias toward questions unless the message is clearly a new expense or an edit.
 3. **log** → Confirm/Undo draft when the method is known (auto-save after 3 minutes). If Cash / Card / UPI is missing, method buttons save on tap; no auto-save until a method is set.
 4. **question** → Prisma totals for today / this week / this month (your timezone, week starts Monday), including by category or payment method. Gemini never invents amounts.
-5. **edit_last** → updates the latest saved `Expense` row (amount, category, description, date, and/or payment method).
+5. **edit_last** → updates the latest saved `Expense` row (amount, category, title, description, date, and/or payment method).
 
 **Smart Features:**
 

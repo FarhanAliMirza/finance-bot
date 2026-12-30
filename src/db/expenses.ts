@@ -1,3 +1,4 @@
+import { expenseTitle } from "../utils/expenseText";
 import { prisma } from "./prisma";
 import type { ParsedExpense, PaymentMethod } from "../types/expense";
 import { createdAtForParsedDate } from "../utils/dates";
@@ -10,6 +11,7 @@ export async function createExpense(userId: string, expense: ParsedExpense) {
       userId,
       amount: expense.amount,
       category: expense.category,
+      title: expenseTitle(expense.title, expense.description),
       description: expense.description,
       paymentMethod: expense.paymentMethod ?? null,
       createdAt: createdAtForParsedDate(expense.date, timeZone),
@@ -47,10 +49,10 @@ export async function getExpensesByDescription(
         gte: startInclusive,
         lt: endExclusive,
       },
-      description: {
-        contains: keyword,
-        mode: "insensitive",
-      },
+      OR: [
+        { title: { contains: keyword, mode: "insensitive" } },
+        { description: { contains: keyword, mode: "insensitive" } },
+      ],
     },
     orderBy: { createdAt: "desc" },
   });
@@ -77,6 +79,7 @@ export async function updateExpenseById(
   data: {
     amount?: number;
     category?: string;
+    title?: string;
     description?: string;
     paymentMethod?: PaymentMethod | null;
     createdAt?: Date;

@@ -20,6 +20,7 @@ export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 export interface ParsedExpense {
   amount: number;
   category: ExpenseCategory;
+  title?: string;
   description: string;
   date: string; // YYYY-MM-DD
   paymentMethod?: PaymentMethod;

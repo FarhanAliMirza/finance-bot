@@ -19,7 +19,7 @@ export async function deleteExpense(userId: string) {
       },
     });
     return `📝 Expense deleted:
-- ₹${expense.amount} (${formatCategoryWithMethod(expense.category, expense.paymentMethod)}) - ${expense.description}`;
+- ₹${expense.amount} (${formatCategoryWithMethod(expense.category, expense.paymentMethod)}) - ${expense.title || expense.description}`;
   }
 }
 

@@ -35,6 +35,7 @@ export interface ExportableExpense {
   amount: number;
   category: string;
   paymentMethod?: string | null;
+  title?: string;
   description: string;
 }
 
@@ -42,6 +43,7 @@ export interface ExportRow {
   date: string;
   amount: number;
   category: string;
+  title?: string;
   description: string;
   paymentMethod: string;
 }
@@ -52,6 +54,7 @@ export const EXPORT_HEADERS = [
   "Category",
   "Description",
   "Payment method",
+  "Title",
 ] as const;
 
 export const CSV_CONTENT_TYPE = "text/csv; charset=utf-8";
@@ -100,6 +103,7 @@ export function toExportRows(
       date: formatZonedDateTime(expense.createdAt, timeZone),
       amount: expense.amount,
       category: expense.category,
+      title: expense.title,
       description: expense.description,
       paymentMethod: expense.paymentMethod || UNSPECIFIED_METHOD_LABEL,
     }));
@@ -129,6 +133,7 @@ export function toCsv(rows: ExportRow[]): string {
         csvEscape(row.category),
         csvEscape(row.description),
         csvEscape(row.paymentMethod),
+        csvEscape(row.title ?? ""),
       ].join(","),
     ),
   ];
@@ -156,7 +161,7 @@ function applyPastelCell(cell: ExcelJS.Cell, hex: string): void {
 }
 
 function autoWidthColumns(sheet: ExcelJS.Worksheet): void {
-  const minWidths = [12, 10, 12, 14, 16];
+  const minWidths = [12, 10, 12, 14, 16, 16];
   sheet.columns.forEach((column, index) => {
     let max = minWidths[index] ?? 10;
     column.eachCell?.({ includeEmpty: false }, (cell) => {
@@ -186,10 +191,12 @@ export async function toXlsx(rows: ExportRow[]): Promise<Buffer> {
       row.category,
       row.description,
       row.paymentMethod,
+      row.title ?? "",
     ]);
     excelRow.eachCell((cell) => {
       cell.border = THIN_BORDER;
     });
+    excelRow.getCell(4).alignment = { wrapText: true, vertical: "top" };
     applyPastelCell(excelRow.getCell(3), categoryPastelHex(row.category));
     applyPastelCell(excelRow.getCell(5), paymentMethodPastelHex(row.paymentMethod));
   }

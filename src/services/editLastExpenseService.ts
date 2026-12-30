@@ -1,3 +1,4 @@
+import { normalizeExpenseTitle } from "../utils/expenseText";
 import { getLatestExpense, updateExpenseById } from "../db/expenses";
 import type { EditLastFields, ExpenseCategory, PaymentMethod } from "../types/intent";
 import {
@@ -16,6 +17,7 @@ export const NOTHING_TO_CHANGE_TEXT =
 export interface ExpenseSnapshot {
   amount: number;
   category: string;
+  title?: string;
   description: string;
   date: string;
   paymentMethod: PaymentMethod | null;
@@ -37,6 +39,11 @@ export function mergeExpenseEdit(
   if (patch.category && patch.category !== current.category) {
     next.category = patch.category;
     changed.push("category");
+  }
+  const title = normalizeExpenseTitle(patch.title);
+  if (title && title !== current.title) {
+    next.title = title;
+    changed.push("title");
   }
   if (
     patch.description != null &&
@@ -73,6 +80,7 @@ export async function editLastExpense(
   const current: ExpenseSnapshot = {
     amount: latest.amount,
     category: latest.category,
+    title: latest.title,
     description: latest.description,
     date: formatIsoDate(calendarDateInTimeZone(latest.createdAt, timeZone)),
     paymentMethod: latest.paymentMethod,
@@ -84,12 +92,14 @@ export async function editLastExpense(
   const data: {
     amount?: number;
     category?: string;
+    title?: string;
     description?: string;
     paymentMethod?: PaymentMethod | null;
     createdAt?: Date;
   } = {};
   if (merged.changed.includes("amount")) data.amount = merged.next.amount;
   if (merged.changed.includes("category")) data.category = merged.next.category;
+  if (merged.changed.includes("title")) data.title = merged.next.title;
   if (merged.changed.includes("description")) {
     data.description = merged.next.description;
   }
@@ -107,6 +117,7 @@ export async function editLastExpense(
     {
       amount: merged.next.amount,
       category: merged.next.category as ExpenseCategory,
+      title: merged.next.title,
       description: merged.next.description,
       date: merged.next.date,
       paymentMethod: merged.next.paymentMethod,

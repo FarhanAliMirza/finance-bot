@@ -15,7 +15,7 @@ export async function getLastExpensesMessage(userId: string): Promise<string> {
   const expenseLines = expenses
     .map(
       (expense) =>
-        `- ₹${expense.amount} (${formatCategoryWithMethod(expense.category, expense.paymentMethod)}) - ${expense.description}`,
+        `- ₹${expense.amount} (${formatCategoryWithMethod(expense.category, expense.paymentMethod)}) - ${expense.title || expense.description}`,
     )
     .join("\n");
 

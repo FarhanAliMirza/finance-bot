@@ -24,6 +24,7 @@ model Expense {
   userId        String
   amount        Float
   category      String
+  title         String         @db.VarChar(60)
   description   String
   paymentMethod PaymentMethod?
   createdAt     DateTime       @default(now())

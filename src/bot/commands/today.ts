@@ -29,7 +29,7 @@ export async function todayCommand(msg: Message, bot: TelegramBot) {
   const expenseList = expenses
     .map(
       (e) =>
-        `• ₹${e.amount} (${formatCategoryWithMethod(e.category, e.paymentMethod)}) - ${e.description}`,
+        `• ₹${e.amount} (${formatCategoryWithMethod(e.category, e.paymentMethod)}) - ${e.title || e.description}`,
     )
     .join("\n");
 
